@@ -1,0 +1,49 @@
+import java.util.Scanner;
+import java.util.Random;
+
+class Game {
+    private int noGuesses;
+    int human;
+    int computer;
+
+    public Game() {
+        Random ran = new Random();
+        computer = ran.nextInt(1, 100);
+    }
+
+    public void takeUserInput(int i) {
+        human = i;
+    }
+
+    public void setNoOfGuesses(int a) {
+        noGuesses = a;
+    }
+
+    public int getNoOfGuesses() {
+        return noGuesses;
+    }
+}
+
+public class guessNoGame {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Game roshan = new Game();
+        System.out.print("Guess a number between 1to100:");
+        roshan.takeUserInput(sc.nextInt());
+        int b = 1;
+        while (roshan.computer != roshan.human) {
+            if (roshan.human > roshan.computer) {
+                System.out.println("you have choosen greater number!");
+            } 
+            else {
+                System.out.println("you have choosen small number!");
+            }
+            roshan.setNoOfGuesses(++b);
+            System.out.print("Again Guess a number:");
+            roshan.takeUserInput(sc.nextInt());
+        }
+        System.out.printf("||well done||\nyou have guessed a number with %d guesses", roshan.getNoOfGuesses());
+        System.out.format("your score is: %d",100-roshan.getNoOfGuesses());
+        sc.close();
+    }
+}
